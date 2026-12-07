@@ -11,7 +11,7 @@ export const CustomTaskNode = ({ data }: any) => {
         nodeBg = "bg-green-500/20 border-green-500 text-green-400 shadow-[0_0_15px_rgba(34,197,94,0.3)]";
     } else if (data.isLocked) {
         // Fog of War: parchment-aware dim in light, original readable colors in dark (restoring readability and removing extreme opacity/grayscale)
-        nodeBg = "bg-[#EDE6D6]/50 dark:bg-zinc-950 border-[#D6CAB4]/40 dark:border-zinc-800/50 text-[#C4B49A] dark:text-zinc-500 cursor-not-allowed";
+        nodeBg = "bg-[#D8CBB6]/90 dark:bg-zinc-950/40 border-[#A38D73] dark:border-zinc-800/30 text-[#6B5744] dark:text-zinc-700 cursor-not-allowed";
         fogOfWarClass = "backdrop-blur-sm grayscale opacity-60 dark:grayscale-0 dark:opacity-80";
     } else if (isBoss) {
         nodeBg = "bg-red-950 border-red-500 text-red-500 shadow-[0_0_20px_rgba(220,38,38,0.4)] animate-pulse";
