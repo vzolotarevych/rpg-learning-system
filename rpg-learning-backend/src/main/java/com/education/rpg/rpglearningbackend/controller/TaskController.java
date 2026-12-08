@@ -1,7 +1,6 @@
 package com.education.rpg.rpglearningbackend.controller;
 
 import com.education.rpg.rpglearningbackend.dto.TaskDto;
-import com.education.rpg.rpglearningbackend.model.Task;
 import com.education.rpg.rpglearningbackend.service.TaskService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -54,12 +53,5 @@ public class TaskController {
             // Return 403 Forbidden if the player tries to open a locked task
             return ResponseEntity.status(403).body(e.getMessage());
         }
-    }
-
-    @PostMapping
-    @Operation(summary = "Create a new task", description = "Adds a new task to the database (for Teachers)")
-    public ResponseEntity<Task> createTask(@RequestBody Task task) {
-        Task savedTask = taskService.createTask(task);
-        return ResponseEntity.ok(savedTask);
     }
 }

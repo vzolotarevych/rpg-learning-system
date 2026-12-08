@@ -149,13 +149,6 @@ export interface CourseLeaderboardDto {
   avatarUrl?: string | null;
 }
 
-export interface RegisterRequest {
-  username: string;
-  email: string;
-  password: string;
-  role: Role;
-}
-
 export interface CourseDto {
   id: number;
   title: string;

@@ -12,6 +12,4 @@ public interface ItemRepository extends JpaRepository<Item, Long> {
 
     // Used by the database seeder to prevent duplicate item entries
     boolean existsByName(String name);
-
-    java.util.Optional<Item> findByName(String name);
 }

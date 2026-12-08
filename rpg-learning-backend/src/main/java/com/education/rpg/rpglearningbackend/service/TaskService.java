@@ -145,8 +145,4 @@ public class TaskService {
         return dto;
     }
 
-    public Task createTask(Task task) {
-        return taskRepository.save(task);
-    }
-
 }
