@@ -17,3 +17,22 @@ db_data/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local notes, never committed
+REWORK.md
+CLAUDE.md
+CLAUDE.local.md
+PROGRESS.md
+.claude/
+
+# Local files that do not belong in the repository
+thesis_technical_context.md
+structure.txt
+.vscode/
+rpg-learning-backend/src/main/resources/quests.json
+
+# Secrets and logs
+.env
+.env.*
+!.env.example
+*.log

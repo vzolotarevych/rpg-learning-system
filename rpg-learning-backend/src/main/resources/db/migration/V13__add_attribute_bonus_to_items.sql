@@ -1,0 +1,1 @@
+ALTER TABLE items ADD COLUMN attribute_bonus INTEGER DEFAULT 0 NOT NULL;
