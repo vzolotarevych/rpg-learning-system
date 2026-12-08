@@ -20,15 +20,6 @@ type SlotConfig = {
   gridArea: string;
 };
 
-const SLOT_CONFIGS: SlotConfig[] = [
-  { slot: 'HEAD', label: 'Голова', icon: '⛑️', gridArea: 'head' },
-  { slot: 'BODY', label: 'Тулуб', icon: '🥋', gridArea: 'body' },
-  { slot: 'HANDS', label: 'Руки', icon: '🧤', gridArea: 'hands' },
-  { slot: 'LEGS', label: 'Ноги', icon: '👢', gridArea: 'legs' },
-  { slot: 'WEAPON', label: 'Зброя (гол.)', icon: '⚔️', gridArea: 'main' },
-  { slot: 'WEAPON', label: 'Зброя (доп.)', icon: '🛡️', gridArea: 'off' },
-];
-
 const getRarityBorder = (rarity?: string): string => {
   switch (rarity) {
     case 'COMMON': return 'border-solid border-zinc-400';

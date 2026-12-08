@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore } from '@/store/authStore';
 import { courseService } from '@/services/courseService';
 import type { CourseProgressDto } from '@/types';
-import { Book, Compass, Sparkles, Award, Hammer, Lock } from 'lucide-react';
+import { Compass, Sparkles, Hammer, Lock } from 'lucide-react';
 
 export const CoursesPage = () => {
   const { user } = useAuthStore();

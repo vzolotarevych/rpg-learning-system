@@ -16,12 +16,6 @@ const parseBuffDate = (dateStr?: string) => {
     return new Date(dateStr.endsWith('Z') ? dateStr : dateStr + 'Z');
 };
 
-/** Returns true if the buff expiry date is still in the future */
-const isBuffActive = (dateString: string | null): boolean => {
-    if (!dateString) return false;
-    return parseBuffDate(dateString) > new Date();
-};
-
 /** Formats total seconds into a readable playtime string */
 const formatPlayTime = (totalSeconds: number): string => {
     if (totalSeconds <= 0) return '0m';
@@ -60,38 +54,6 @@ export const PlayerChronicleModal = ({ isOpen, onClose }: PlayerChronicleModalPr
         accuracy >= 75 ? 'from-green-500 to-emerald-400' :
             accuracy >= 50 ? 'from-yellow-500 to-amber-400' :
                 'from-red-500 to-orange-400';
-
-    // Active buffs
-    const buffs = [
-        {
-            active: user.hasActiveShield === true,
-            icon: <Shield size={18} className="text-blue-400" />,
-            label: 'Аура безстрашності',
-            sublabel: 'Щит від поразки',
-            color: 'border-blue-500/30 bg-blue-500/5',
-        },
-        {
-            active: isBuffActive(user.xpBuffEndsAt),
-            icon: <FlaskConical size={18} className="text-purple-400" />,
-            label: 'Еліксир Мудрості',
-            sublabel: `XP ×2 до ${formatDate(user.xpBuffEndsAt)}`,
-            color: 'border-purple-500/30 bg-purple-500/5',
-        },
-        {
-            active: isBuffActive(user.goldBuffEndsAt),
-            icon: <Magnet size={18} className="text-yellow-400" />,
-            label: 'Магніт Гобліна',
-            sublabel: `Gold ×2 до ${formatDate(user.goldBuffEndsAt)}`,
-            color: 'border-yellow-500/30 bg-yellow-500/5',
-        },
-        {
-            active: isBuffActive(user.energyStasisEndsAt),
-            icon: <Coffee size={18} className="text-amber-400" />,
-            label: 'Кава Магістра',
-            sublabel: `Безкінечна енергія до ${formatDate(user.energyStasisEndsAt)}`,
-            color: 'border-amber-500/30 bg-amber-500/5',
-        },
-    ].filter(b => b.active);
 
     const statCards = [
         {
