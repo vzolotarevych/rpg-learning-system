@@ -1,7 +1,6 @@
 # Java / Spring
 target/
 *.class
-.mvn/
 .idea/
 *.iml
 
