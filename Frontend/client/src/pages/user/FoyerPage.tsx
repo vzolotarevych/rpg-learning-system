@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import ReactFlow, { Background, PanOnScrollMode } from 'reactflow';
+import ReactFlow, { Background } from 'reactflow';
 import 'reactflow/dist/style.css';
 
 import { CustomTaskNode } from '@/components/CustomTaskNode';
@@ -47,7 +47,7 @@ export const FoyerPage = () => {
 
     const { nodes, edges } = useMemo(() => buildTreeLayout(tasks), [tasks]);
 
-    const onNodeClick = useCallback((event: React.MouseEvent, node: any) => {
+    const onNodeClick = useCallback((_event: React.MouseEvent, node: any) => {
         if (!node.data.isLocked) {
             setSelectedTask(node.data);
         }

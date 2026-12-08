@@ -24,6 +24,7 @@ export const authService = {
   },
 
   logout: async () => {
-    await api.post('/logout');
+    // Spring Security serves /logout at the server root, not under /api
+    await api.post('/logout', null, { baseURL: 'http://localhost:8080' });
   }
 };
